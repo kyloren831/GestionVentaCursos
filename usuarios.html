@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+    <!-- Required meta tags -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+        integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <title>Usuarios - Sistema de Gestión</title>
+</head>
+
+<body class="bg-light d-flex flex-column min-vh-100">
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="index.html">
+                <i class="fa-solid fa-graduation-cap me-2 text-info"></i>Academia
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Inicio</a></li>
+                    <li class="nav-item"><a class="nav-link" href="cursos.html">Cursos</a></li>
+                    <li class="nav-item"><a class="nav-link" href="grupos.html">Grupos</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="usuarios.html">Usuarios</a></li>
+                    <li class="nav-item"><a class="nav-link" href="facturas.html">Facturas</a></li>
+                    <li class="nav-item"><a class="nav-link" href="pagos.html">Pagos</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="container flex-grow-1 my-5">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2 class="fw-bold text-secondary">
+                <i class="fa-solid fa-user-gear me-2"></i>Gestión de Usuarios
+            </h2>
+        </div>
+
+        <div class="row g-4">
+
+            <!-- Consultar (GET) -->
+            <div class="col-12">
+                <div class="card shadow-sm border-0">
+                    <div class="card-header bg-primary text-white fw-bold">
+                        <i class="fa-solid fa-magnifying-glass me-2"></i>Consultar Usuarios
+                    </div>
+                    <div class="card-body">
+                        <!-- mandamos esto por GET y con target="_blank" para que los resultados le salgan en otra pestaña y no pierda la página -->
+                        <form action="https://paginas-web-cr.com/Api/form/consultarusuario.php" method="GET"
+                            target="_blank" class="row g-3 align-items-end">
+                            <div class="col-md-8">
+                                <label for="consulta_name" class="form-label">Nombre del Usuario (Dejar vacío para ver
+                                    todos los usuarios con su ID)</label>
+                                <input type="text" class="form-control" id="consulta_name" name="name"
+                                    placeholder="Ej: Juan Perez">
+                            </div>
+                            <div class="col-md-4">
+                                <button type="submit" class="btn btn-primary w-100">
+                                    <i class="fa-solid fa-search me-2"></i>Consultar
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Crear (POST) -->
+            <div class="col-md-4">
+                <div class="card shadow-sm border-0 h-100">
+                    <div class="card-header bg-success text-white fw-bold">
+                        <i class="fa-solid fa-plus me-2"></i>Crear Usuario
+                    </div>
+                    <div class="card-body">
+                        <form action="https://paginas-web-cr.com/Api/form/crearusuario.php" method="POST">
+                            <!-- Input oculto para redireccionar, ajuste 5500 al puerto de su Live Server -->
+                            <input type="hidden" name="return_url" value="http://127.0.0.1:5500/usuarios.html">
+
+                            <div class="mb-3">
+                                <label for="crear_name" class="form-label">Nombre</label>
+                                <input type="text" class="form-control" id="crear_name" name="name" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="crear_email" class="form-label">Email</label>
+                                <input type="email" class="form-control" id="crear_email" name="email" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="crear_password" class="form-label">Contraseña</label>
+                                <input type="password" class="form-control" id="crear_password" name="password"
+                                    required>
+                            </div>
+
+                            <button type="submit" class="btn btn-success w-100 mt-2">
+                                <i class="fa-solid fa-floppy-disk me-2"></i>Guardar Usuario
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Actualizar (POST) -->
+            <div class="col-md-4">
+                <div class="card shadow-sm border-0 h-100">
+                    <div class="card-header bg-warning text-dark fw-bold">
+                        <i class="fa-solid fa-pen-to-square me-2"></i>Actualizar Usuario
+                    </div>
+                    <div class="card-body">
+                        <form action="https://paginas-web-cr.com/Api/form/actualizarusuario.php" method="POST">
+                            <!-- Input oculto para redireccionar, ajuste 5500 al puerto de su Live Server -->
+                            <input type="hidden" name="return_url" value="http://127.0.0.1:5500/usuarios.html">
+
+                            <div class="mb-3">
+                                <label for="actualizar_id" class="form-label">ID del Usuario</label>
+                                <input type="number" class="form-control" id="actualizar_id" name="id" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="actualizar_name" class="form-label">Nuevo Nombre</label>
+                                <input type="text" class="form-control" id="actualizar_name" name="name" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="actualizar_password" class="form-label">Nueva Contraseña</label>
+                                <input type="password" class="form-control" id="actualizar_password" name="password"
+                                    required>
+                            </div>
+
+                            <button type="submit" class="btn btn-warning w-100 mt-2">
+                                <i class="fa-solid fa-arrows-rotate me-2"></i>Actualizar Usuario
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Eliminar (POST) -->
+            <div class="col-md-4">
+                <div class="card shadow-sm border-0 h-100">
+                    <div class="card-header bg-danger text-white fw-bold">
+                        <i class="fa-solid fa-trash me-2"></i>Eliminar Usuario
+                    </div>
+                    <div class="card-body">
+                        <form action="https://paginas-web-cr.com/Api/form/eliminarusuario.php" method="POST">
+                            <!-- Input oculto para redireccionar, ajusta 5500 al puerto de tu Live Server -->
+                            <input type="hidden" name="return_url" value="http://127.0.0.1:5500/usuarios.html">
+
+                            <div class="mb-3">
+                                <label for="eliminar_id" class="form-label">ID del Usuario</label>
+                                <input type="number" class="form-control" id="eliminar_id" name="id" required>
+                            </div>
+
+                            <button type="submit" class="btn btn-danger w-100 mt-2">
+                                <i class="fa-solid fa-trash-can me-2"></i>Eliminar Usuario
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white text-center py-4 mt-auto">
+        <div class="container">
+            <p class="mb-0">© 2026 Sistema de la Academia. Proyecto Multimedios.</p>
+            <small class="text-white-50">Desarrollado por Aaron Mendez (Carné: C14680)</small>
+        </div>
+    </footer>
+
+    <!-- Bootstrap Bundle with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL"
+        crossorigin="anonymous"></script>
+</body>
+
+</html>
